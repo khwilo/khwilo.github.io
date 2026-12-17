@@ -8,6 +8,8 @@ const showDrafts = import.meta.env.DEV;
 // Work entries always show. An entry only links somewhere once it is published.
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 
+const published = work.filter((w) => !w.data.draft).length;
+
 const posts = (await getCollection('writing'))
   .filter((p) => showDrafts || !p.data.draft)
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
@@ -39,7 +41,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       {
         site.showMatchStatus && (
           <p class="status">
-            matched <strong>{work.length}/{work.length}</strong> · unmatched <strong>0</strong>
+            matched <strong>{published}/{work.length}</strong> · unmatched <strong>{work.length - published}</strong>
           </p>
         )
       }
